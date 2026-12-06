@@ -10,7 +10,7 @@
 https://github.com/devstefancho/office-skills 의 README 를 읽고 "설치 절차" 대로 전부 설치해 줘. 다 끝나면 뭐가 깔렸는지 표로 보여 줘.
 ```
 
-Claude 가 스킬을 받아 넣고, ego lite 와 Aside 는 앱이라서 내려받는 곳을 알려 준 뒤 기다린다. 설치가 끝나면 **새 대화를 열어야** 스킬이 보인다.
+Claude 가 스킬을 받아 넣고, ego lite, Aside, Claude 크롬 확장은 직접 설치해야 해서 내려받는 곳을 알려 준 뒤 기다린다. 설치가 끝나면 **새 대화를 열어야** 스킬이 보인다.
 
 일부만 설치하고 싶을 때:
 
@@ -19,7 +19,7 @@ https://github.com/devstefancho/office-skills 의 README 를 읽고 이 repo 의
 ```
 
 ```
-https://github.com/devstefancho/office-skills 의 README 를 읽고 ego lite 랑 Aside 설치를 도와줘.
+https://github.com/devstefancho/office-skills 의 README 를 읽고 ego lite, Aside, Claude 크롬 확장 설치를 도와줘.
 ```
 
 설치가 잘 됐는지 볼 때:
@@ -49,6 +49,7 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 | im-not-ai | 글에서 AI 말투를 걷어낸다 | https://github.com/epoko77-ai/im-not-ai |
 | ego lite | AI 가 직접 다루는 브라우저 | https://lite.ego.app/ |
 | Aside | 내가 쓰는 브라우저의 탭과 기록을 AI 가 다룬다 | https://aside.com/ |
+| Claude 크롬 확장 | 크롬에서 보고 있는 페이지에 바로 묻는다 | https://claude.com/claude-in-chrome |
 
 필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 메일과 캘린더 연결(Outlook 또는 Gmail), biz-status 와 shop-search 는 ego lite.
 
@@ -203,7 +204,17 @@ aside guide
 
 `aside guide` 가 안내를 출력하면 된 것이다.
 
-### 7. 확인
+### 7. Claude 크롬 확장 (Claude in Chrome)
+
+스킬이 아니라 크롬에 넣는 확장 프로그램이다. 보고 있는 페이지에 대해 옆 패널에서 바로 물을 때 쓴다.
+
+1. 사용자가 크롬에서 https://claude.com/claude-in-chrome 을 열어 확장을 설치한다.
+2. 크롬 오른쪽 위 퍼즐 모양 단추에서 Claude 를 고정하고, 눌러서 Claude 계정으로 로그인한다.
+3. 아무 페이지나 열고 Claude 단추를 눌러 옆 패널이 열리면 된 것이다.
+
+회사 PC 는 확장 설치가 막혀 있을 수 있다. 막혀 있으면 그렇다고 「확인」 표에 적는다.
+
+### 8. 확인
 
 스킬 폴더를 읽어 아래 표를 채워 사용자에게 보여 준다. 없는 것은 왜 없는지 한 줄로 적는다.
 
@@ -215,6 +226,8 @@ aside guide
 | humanize-korean | |
 | ego-browser | |
 | aside-browser | |
+
+스킬 폴더 밖의 것도 사용자에게 물어 적는다: Claude 크롬 확장을 설치하고 로그인했는지.
 
 마지막으로 알린다: 새로 넣은 스킬은 새 대화를 열어야 보인다.
 
