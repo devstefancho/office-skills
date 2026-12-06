@@ -32,12 +32,12 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 
 | 스킬 | 이렇게 말하면 | 하는 일 |
 |---|---|---|
-| llm-wiki | `/llm-wiki 메일, 회의록, 규정 폴더로 자료실 만들어 줘` | 원본은 그대로 두고 주제별 페이지를 쌓는다. 답할 때 근거 파일을 같이 댄다. |
+| llm-wiki | `/llm-wiki 메일, 회의록, 규정 폴더로 wiki 만들어 줘` | 원본은 그대로 두고 주제별 페이지를 쌓는다. 답할 때 근거 파일을 같이 댄다. |
 | mail-check | `/mail-check 최근 3일 메일 정리해 줘` | 답할 것과 답 기다리는 것을 메일정리.md 로 나누고, 확정된 일정은 캘린더에, 답장은 초안까지만. |
-| biz-status | `/biz-status 거래처목록.xlsx 거래처들 아직 영업 중인지 확인해 줘` | 홈택스 조회 화면에 사업자번호를 하나씩 넣어 결과를 엑셀에 적는다. |
+| biz-status | `/biz-status 거래처목록.xlsx 거래처들 아직 영업 중인지 확인해 줘` | 홈택스 조회 화면에 사업자번호를 하나씩 넣어 결과를 목록에 적는다. |
 | shop-search | `/shop-search 쿠팡이랑 네이버 쇼핑에서 송년회 경품 후보 5개 찾아 줘` | AI 검색이 막힌 쇼핑몰에 브라우저로 직접 들어가 가격, 배송일, 링크를 표로. |
 | morning-brief | `/morning-brief 평일 아침 8시 반마다 돌려 줘` | 어제 온 메일과 오늘 일정을 한 화면으로. 답할 메일이 맨 위. |
-| budget-dashboard | `/budget-dashboard 예산 파일이랑 전표로 만들어 줘` | 팀별 누적 집행률, 기준선을 넘은 팀은 눈에 띄게. |
+| budget-dashboard | `/budget-dashboard 예산 파일이랑 전표로 만들어 줘` | 팀, 부서, 프로젝트별 누적 집행률, 기준선을 넘은 곳은 눈에 띄게. |
 | retro | `/retro 지난 일주일 대화 회고해 줘` | 반복해서 고친 것과 다시 물은 말을 찾아, 고른 것만 규칙 파일에. |
 
 같이 설치되는 남의 스킬과 도구:
@@ -51,7 +51,7 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 | Aside | 내가 쓰는 브라우저의 탭과 기록을 AI 가 다룬다 | https://aside.com/ |
 | Claude 크롬 확장 | 크롬에서 보고 있는 페이지에 바로 묻는다 | https://claude.com/claude-in-chrome |
 
-필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 메일과 캘린더 연결(Outlook 또는 Gmail), biz-status 와 shop-search 는 ego lite.
+필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 메일과 캘린더 연결(Outlook 또는 Gmail), biz-status 와 shop-search 는 브라우저를 다루는 도구(ego lite, Aside, Claude 크롬 확장 중 하나).
 
 ---
 
