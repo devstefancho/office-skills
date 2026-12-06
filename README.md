@@ -51,7 +51,7 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 | Aside | 내가 쓰는 브라우저의 탭과 기록을 AI 가 다룬다 | https://aside.com/ |
 | Claude 크롬 확장 | 크롬에서 보고 있는 페이지에 바로 묻는다 | https://claude.com/claude-in-chrome |
 
-필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 PC 에 설치된 Outlook 앱이나 메일, 캘린더 커넥터(Outlook 또는 Gmail), biz-status 와 shop-search 는 브라우저를 다루는 도구(ego lite, Aside, Claude 크롬 확장 중 하나).
+필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 PC 에 설치된 Outlook 앱(Windows 의 클래식 Outlook 은 커넥터 없이 바로 읽는다)이나 메일, 캘린더 커넥터(Outlook 또는 Gmail), biz-status 와 shop-search 는 브라우저를 다루는 도구(ego lite, Aside, Claude 크롬 확장 중 하나).
 
 ---
 
@@ -96,6 +96,8 @@ cp -R "$tmp/office-skills/skills/." ~/.claude/skills/
 ```
 
 git 이 없으면 https://github.com/devstefancho/office-skills/archive/refs/heads/main.zip 을 받아 풀고 `skills` 아래 폴더 일곱 개를 스킬 폴더로 복사한다.
+
+사용자가 "최신으로 다시 받아 줘", "업데이트해 줘" 라고 했으면 이 1번만 다시 하고, 일곱 개 폴더는 묻지 않고 덮어쓴다. 끝나면 폴더마다 바뀐 파일 수를 알린다.
 
 ### 2. grill-me (mattpocock/skills)
 
