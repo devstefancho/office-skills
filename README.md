@@ -51,7 +51,7 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 | Aside | 내가 쓰는 브라우저의 탭과 기록을 AI 가 다룬다 | https://aside.com/ |
 | Claude 크롬 확장 | 크롬에서 보고 있는 페이지에 바로 묻는다 | https://claude.com/claude-in-chrome |
 
-필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 메일과 캘린더 연결(Outlook 또는 Gmail), biz-status 와 shop-search 는 브라우저를 다루는 도구(ego lite, Aside, Claude 크롬 확장 중 하나).
+필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 PC 에 설치된 Outlook 앱이나 메일, 캘린더 커넥터(Outlook 또는 Gmail), biz-status 와 shop-search 는 브라우저를 다루는 도구(ego lite, Aside, Claude 크롬 확장 중 하나).
 
 ---
 
