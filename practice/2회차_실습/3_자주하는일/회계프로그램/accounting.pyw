@@ -91,6 +91,9 @@ class App:
         ttk.Label(bottom, textvariable=self.saved, foreground="#666").pack(side="right")
         self.refresh()
         self.entries["전표일자"].focus_set()
+        # 글꼴에 따라 입력 칸 여섯 개가 980 보다 넓어지면 금액 칸이 잘린다. 필요한 만큼 창을 넓힌다.
+        root.update_idletasks()
+        root.geometry(f"{max(980, root.winfo_reqwidth() + 8)}x640")
 
     def total(self):
         return sum(r[5] for r in self.rows)
