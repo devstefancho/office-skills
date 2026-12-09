@@ -30,8 +30,8 @@ app() { ls /Applications "$HOME/Applications" 2>/dev/null | grep -qi "$1"; }
 have "Claude 데스크톱 앱" app '^claude\.app'
 have "Chrome" app 'google chrome\.app'
 have "ego lite (ego-browser 스킬)" test -d "$SKILLS/ego-browser"
-tk() { /usr/bin/python3 -c 'import tkinter' || python3 -c 'import tkinter'; }
-have "회계 프로그램을 띄울 python3 과 tkinter" tk
+tk() { for py in /opt/homebrew/bin/python3.1[0-9] /usr/local/bin/python3.1[0-9] /Library/Frameworks/Python.framework/Versions/3.*/bin/python3 /usr/bin/python3; do [ -x "$py" ] && "$py" -c 'import tkinter,sys;sys.exit(0 if tkinter.TkVersion>=8.6 else 1)' 2>/dev/null && return 0; done; return 1; }
+have "회계 프로그램을 띄울 python3 (Tk 8.6 이상)" tk
 have "엑셀 파일을 열 앱 (Excel 또는 Numbers)" app 'microsoft excel\.app\|numbers\.app'
 echo "직접 확인  Claude 크롬 확장 설치와 로그인"
 echo "직접 확인  메일, 캘린더 커넥터 연결과 실습 메일"

@@ -43,7 +43,7 @@ bash "$tmp/office-skills/setup.sh"
 | Claude 데스크톱 앱 | https://claude.com/download |
 | Chrome | https://www.google.com/chrome/ |
 | ego lite | https://lite.ego.app/ (설치하고 첫 화면 안내를 끝내면 `ego-browser` 스킬이 들어간다) |
-| python3 과 tkinter | 터미널에서 `xcode-select --install` (회계 프로그램을 띄울 때만 필요) |
+| python3 (Tk 8.6 이상) | 관리자 계정 터미널에서 `brew install python-tk@3.13`. 맥에 기본으로 든 python3 은 Tk 8.5 라 회계 프로그램 창이 하얗게 나온다 (회계 프로그램을 띄울 때만 필요) |
 | 엑셀 파일을 열 앱 | 없어도 된다. Claude 앱의 파일 미리보기로 본다 |
 
 3. 스크립트가 "직접 확인" 으로 낸 것은 Claude 가 볼 수 없다. 표 아래에 사용자가 할 일로 그대로 안내한다.

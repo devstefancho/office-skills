@@ -42,6 +42,9 @@ if [ "$ALL" = 1 ]; then
   rm -f "$BASE"
 else
   cp -R "$here/practice/2회차_실습" "$DEST" && echo "다시 놓음  $DEST"
+  # 실습 중에 고친 스킬(예: morning-brief 를 영어로)을 처음 내용으로 되돌린다
+  echo "## 넣었던 스킬을 처음 내용으로"
+  bash "$here/install.sh" --update | sed '$d'
 fi
 
 echo "직접 확인  예약 작업(morning-brief), 캘린더에 들어간 일정, 메일 초안"

@@ -8,7 +8,34 @@ import csv
 import datetime
 import os
 import sys
-import tkinter as tk
+
+
+def _use_newer_tk():
+    """macOS 기본 python3(/usr/bin)에 든 Tk 8.5 는 요즘 macOS 에서 창 안을 그리지 못한다(하얀 창).
+    Tk 8.6 이상이 든 python3 이 있으면 그것으로 다시 띄운다."""
+    if sys.platform != "darwin" or os.environ.get("ACCOUNTING_NO_REEXEC"):
+        return
+    import tkinter
+    if tkinter.TkVersion >= 8.6:
+        return
+    import glob
+    import subprocess
+    found = (glob.glob("/opt/homebrew/bin/python3.1[0-9]") + glob.glob("/usr/local/bin/python3.1[0-9]")
+             + glob.glob("/Library/Frameworks/Python.framework/Versions/3.*/bin/python3"))
+    for py in sorted(found, reverse=True):
+        try:
+            ok = subprocess.run([py, "-c", "import tkinter,sys;sys.exit(0 if tkinter.TkVersion>=8.6 else 1)"],
+                                capture_output=True, timeout=20).returncode == 0
+        except Exception:
+            ok = False
+        if ok:
+            os.environ["ACCOUNTING_NO_REEXEC"] = "1"
+            os.execv(py, [py, os.path.abspath(__file__)] + sys.argv[1:])
+    sys.stderr.write("Tk 8.6 이상이 든 python3 을 찾지 못했다. 창이 하얗게 보이면 brew install python-tk@3.13 을 먼저 한다.\n")
+
+
+_use_newer_tk()
+import tkinter as tk  # noqa: E402
 from tkinter import messagebox, ttk
 
 FIELDS = ["전표일자", "팀", "계정과목", "거래처", "적요", "금액"]
@@ -135,7 +162,7 @@ def selftest(out):
         assert app.add()
     ok = len(app.rows) == 2 and app.total() == 346100 and "346,100" in app.status.get()
     with open(out, "w", encoding="utf-8") as f:
-        f.write(("OK " if ok else "FAIL ") + app.status.get())
+        f.write(("OK " if ok else "FAIL ") + app.status.get() + f"  (python {sys.version.split()[0]}, Tk {root.tk.call('info', 'patchlevel')})")
     root.destroy()
 
 
