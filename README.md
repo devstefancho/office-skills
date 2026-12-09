@@ -2,6 +2,76 @@
 
 보고, 메일, 조회처럼 사무실에서 반복하는 일을 Claude 에게 맡길 때 쓰는 스킬이다. 스킬은 "이 일은 이렇게 해" 를 적어 둔 설명서라서, 한 번 넣어 두면 짧게 말해도 같은 방식으로 해 준다.
 
+## 2회차 실습 환경 (lecture-2 브랜치, macOS)
+
+이 브랜치에는 스킬에 더해 AI 업무 활용 교육 2회차의 실습 폴더(가상 회사 "스테판초헬스케어"의 전표, 보고서, 회의록, 메일, 실습용 가짜 회계 프로그램)가 `practice` 에 들어 있다. 새 맥이나 새 계정에서 Claude(데스크톱 앱의 Code 탭)를 열고 아래를 붙여 넣으면 한 번에 세팅된다.
+
+```
+https://github.com/devstefancho/office-skills 의 lecture-2 브랜치 README 를 읽고 "실습 환경 세팅 절차" 대로 전부 해 줘. 다 끝나면 된 것과 내가 직접 할 것을 표로 보여 줘.
+```
+
+리허설을 한 번 돌린 뒤 처음 상태로 되돌릴 때:
+
+```
+https://github.com/devstefancho/office-skills 의 lecture-2 브랜치 README 를 읽고 "실습 환경 원복 절차" 대로 처음 상태로 되돌려 줘.
+```
+
+전부 치울 때:
+
+```
+https://github.com/devstefancho/office-skills 의 lecture-2 브랜치 README 를 읽고 "실습 환경 원복 절차" 대로 전부 지워 줘.
+```
+
+### 실습 환경 세팅 절차
+
+Claude 가 읽고 따라 하는 절차다. 중간에 묻거나 기다리지 않고 끝까지 한 뒤 표로 한 번에 알린다.
+
+1. 이 브랜치를 받아 세팅 스크립트를 돌린다.
+
+```bash
+tmp=$(mktemp -d)
+git clone --depth 1 --branch lecture-2 https://github.com/devstefancho/office-skills "$tmp/office-skills"
+bash "$tmp/office-skills/setup.sh"
+```
+
+스크립트가 하는 일: 스킬을 전부 넣고(아래 "설치 절차" 1번과 같다), 실습 폴더를 홈 폴더의 `2회차_실습` 에 놓고, 직접 준비할 것이 됐는지 점검한다. 이미 있는 스킬과 폴더는 건드리지 않고 "이미 있음" 으로 알린다.
+
+2. 점검에서 "없음" 으로 나온 프로그램은 설치 페이지를 `open <주소>` 로 열어 준다. Claude 가 설치 파일을 내려받아 실행하지 않는다.
+
+| 점검 항목 | 없으면 |
+|---|---|
+| Claude 데스크톱 앱 | https://claude.com/download |
+| Chrome | https://www.google.com/chrome/ |
+| ego lite | https://lite.ego.app/ (설치하고 첫 화면 안내를 끝내면 `ego-browser` 스킬이 들어간다) |
+| python3 과 tkinter | 터미널에서 `xcode-select --install` (회계 프로그램을 띄울 때만 필요) |
+| 엑셀 파일을 열 앱 | 없어도 된다. Claude 앱의 파일 미리보기로 본다 |
+
+3. 스크립트가 "직접 확인" 으로 낸 것은 Claude 가 볼 수 없다. 표 아래에 사용자가 할 일로 그대로 안내한다.
+
+- Claude 크롬 확장: 크롬에서 https://claude.com/claude-in-chrome 을 열어 설치하고 로그인한다.
+- 메일, 캘린더 커넥터: Claude 설정의 커넥터에서 강의용 메일 계정을 연결한다. 실습 메일이 그 계정의 받은편지함에 있어야 한다.
+- Computer use: Claude 설정에서 켜고, 맥의 시스템 설정에서 화면 기록과 손쉬운 사용 권한을 허용한다.
+
+4. 표를 보여 준다. 칸은 이름, 상태(설치함, 이미 있음, 있음, 없음, 직접 확인, 실패), 사용자가 할 일. 마지막에 알린다: 실습 순서와 프롬프트는 `~/2회차_실습/실습순서.html` 에 있고, 새로 넣은 스킬은 새 대화를 열어야 보인다.
+
+### 실습 환경 원복 절차
+
+Claude 가 읽고 따라 하는 절차다. 묻지 않고 스크립트를 돌린 뒤 치운 것과 남은 것을 표로 알린다. 치우는 것은 전부 휴지통으로 옮겨서 되살릴 수 있다.
+
+"처음 상태로 되돌려 줘" 라고 했으면:
+
+```bash
+tmp=$(mktemp -d)
+git clone --depth 1 --branch lecture-2 https://github.com/devstefancho/office-skills "$tmp/office-skills"
+bash "$tmp/office-skills/reset.sh"
+```
+
+실습 폴더를 휴지통으로 옮기고 원본을 다시 놓는다. 세팅 뒤에 새로 생긴 스킬(리허설에서 말로 만든 스킬)도 휴지통으로 옮긴다. 넣어 둔 스킬은 그대로다.
+
+"전부 지워 줘" 라고 했으면 같은 명령의 마지막 줄 끝에 `--all` 을 붙인다. 위에 더해 세팅이 넣었던 스킬을 지우고 실습 폴더도 다시 놓지 않는다. 세팅 전부터 있던 스킬은 남는다.
+
+스크립트가 "직접 확인" 으로 낸 것은 Claude 가 쓸 수 있는 도구가 있으면 확인해서 표에 적고, 없으면 사용자가 할 일로 안내한다: 예약 작업 목록의 morning-brief, 캘린더에 들어간 실습 일정, 메일 초안. 지우기 전에 무엇을 지울지 보여 주고 사용자가 그러라고 하면 지운다.
+
 ## 설치: Claude 에게 시키기
 
 새 PC 에서 Claude(데스크톱 앱의 Code 탭 또는 Claude Code)를 열고 아래를 그대로 붙여 넣는다.
