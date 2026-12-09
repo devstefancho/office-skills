@@ -10,22 +10,24 @@
 https://github.com/devstefancho/office-skills 의 README 를 읽고 "설치 절차" 대로 전부 설치해 줘. 다 끝나면 뭐가 깔렸는지 표로 보여 줘.
 ```
 
-Claude 가 스킬을 받아 넣고, ego lite, Aside, Claude 크롬 확장은 직접 설치해야 해서 내려받는 곳을 알려 준 뒤 기다린다. 설치가 끝나면 **새 대화를 열어야** 스킬이 보인다.
+Claude 가 중간에 묻지 않고 한 번에 끝낸다. 스킬은 전부 넣고, 이미 있는 스킬은 건드리지 않고 "이미 설치되어 있어서 설치하지 않았다" 고 알린다. ego lite 와 Claude 크롬 확장은 프로그램이라 직접 설치해야 해서, 설치 페이지를 열어 주고 표에 적어 둔다. 설치가 끝나면 **새 대화를 열어야** 스킬이 보인다.
 
-일부만 설치하고 싶을 때:
-
-```
-https://github.com/devstefancho/office-skills 의 README 를 읽고 이 repo 의 스킬 7개만 설치해 줘.
-```
+최신으로 다시 받을 때:
 
 ```
-https://github.com/devstefancho/office-skills 의 README 를 읽고 ego lite, Aside, Claude 크롬 확장 설치를 도와줘.
+https://github.com/devstefancho/office-skills 의 README 를 읽고 스킬을 최신으로 다시 받아 줘.
 ```
 
 설치가 잘 됐는지 볼 때:
 
 ```
-https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표대로, 내 스킬 폴더에 뭐가 있는지 보여 줘.
+https://github.com/devstefancho/office-skills 의 README 의 "확인" 표대로, 내 스킬 폴더에 뭐가 있는지 보여 줘.
+```
+
+지울 때:
+
+```
+https://github.com/devstefancho/office-skills 의 README 를 읽고 "지우기 절차" 대로 지워 줘. 다 끝나면 뭐를 지웠는지 표로 보여 줘.
 ```
 
 ## 들어 있는 스킬
@@ -48,7 +50,7 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 | taste-skill | 화면과 문서의 모양을 여러 안으로 받아 본다 | https://github.com/Leonxlnx/taste-skill |
 | im-not-ai | 글에서 AI 말투를 걷어낸다 | https://github.com/epoko77-ai/im-not-ai |
 | ego lite | AI 가 직접 다루는 브라우저 | https://lite.ego.app/ |
-| Aside | 내가 쓰는 브라우저의 탭과 기록을 AI 가 다룬다 | https://aside.com/ |
+| Aside (선택) | 내가 쓰는 브라우저의 탭과 기록을 AI 가 다룬다 | https://aside.com/ |
 | Claude 크롬 확장 | 크롬에서 보고 있는 페이지에 바로 묻는다 | https://claude.com/claude-in-chrome |
 
 필요한 것: Claude 데스크톱 앱 또는 Claude Code, git. mail-check 와 morning-brief 는 PC 에 설치된 Outlook 앱(Windows 의 클래식 Outlook 은 커넥터 없이 바로 읽는다)이나 메일, 캘린더 커넥터(Outlook 또는 Gmail), biz-status 와 shop-search 는 브라우저를 다루는 도구(ego lite, Aside, Claude 크롬 확장 중 하나).
@@ -61,10 +63,11 @@ https://github.com/devstefancho/office-skills 의 README 맨 아래 "확인" 표
 
 Claude 가 지킬 것:
 
+- 중간에 묻거나 기다리지 않는다. 1번, 2번을 끝까지 한 뒤 3번의 표로 한 번에 알린다.
 - 운영체제를 먼저 확인하고 그 운영체제의 명령만 쓴다.
-- 스킬 폴더에 같은 이름의 폴더가 이미 있으면 덮어쓰기 전에 사용자에게 묻는다.
-- 앱 설치 파일은 Claude 가 내려받아 실행하지 않는다. 주소를 알려 주고 사용자가 설치를 끝냈다고 말할 때까지 기다린다.
-- 한 단계가 실패하면 멈추지 말고 나머지를 계속한 뒤, 끝에 「확인」 표에서 무엇이 왜 빠졌는지 알린다.
+- 이미 있는 스킬은 덮어쓰지 않는다. 설치 스크립트가 알아서 건너뛰니, 표에 "이미 설치되어 있어서 설치하지 않음" 이라고 적는다.
+- 앱 설치 파일은 Claude 가 내려받아 실행하지 않는다. 설치 페이지를 브라우저로 열어 주기만 한다.
+- 한 단계가 실패하면 멈추지 말고 나머지를 계속한 뒤, 표에서 무엇이 왜 빠졌는지 알린다.
 
 스킬 폴더:
 
@@ -73,114 +76,83 @@ Claude 가 지킬 것:
 | Windows | `%USERPROFILE%\.claude\skills` | `%USERPROFILE%\.claude\agents` |
 | macOS, Linux | `~/.claude/skills` | `~/.claude/agents` |
 
-### 1. 이 repo 의 스킬 7개
+### 1. 스킬 전부 (스크립트 하나)
+
+이 repo 를 받아 설치 스크립트를 돌린다. 스크립트가 이 repo 의 스킬 7개와 grill-me, taste-skill, im-not-ai 를 한 번에 넣는다.
 
 Windows (PowerShell):
 
 ```powershell
-$skills = "$env:USERPROFILE\.claude\skills"
 $tmp = "$env:TEMP\office-skills-install"
-New-Item -ItemType Directory -Force $skills | Out-Null
 Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
-git clone --depth 1 https://github.com/devstefancho/office-skills "$tmp\office-skills"
-Copy-Item -Recurse -Force "$tmp\office-skills\skills\*" $skills
+git clone --depth 1 https://github.com/devstefancho/office-skills $tmp
+powershell -ExecutionPolicy Bypass -File "$tmp\install.ps1"
 ```
 
 macOS, Linux:
 
 ```bash
-mkdir -p ~/.claude/skills
 tmp=$(mktemp -d)
 git clone --depth 1 https://github.com/devstefancho/office-skills "$tmp/office-skills"
-cp -R "$tmp/office-skills/skills/." ~/.claude/skills/
+bash "$tmp/office-skills/install.sh"
 ```
 
-git 이 없으면 https://github.com/devstefancho/office-skills/archive/refs/heads/main.zip 을 받아 풀고 `skills` 아래 폴더 일곱 개를 스킬 폴더로 복사한다.
+스크립트는 항목마다 한 줄씩 결과를 낸다.
 
-사용자가 "최신으로 다시 받아 줘", "업데이트해 줘" 라고 했으면 이 1번만 다시 하고, 일곱 개 폴더는 묻지 않고 덮어쓴다. 끝나면 폴더마다 바뀐 파일 수를 알린다.
+| 스크립트가 낸 말 | 뜻 | 표에 적을 말 |
+|---|---|---|
+| 설치함 | 없어서 새로 넣었다 | 설치함 |
+| 이미 있음 | 같은 이름의 폴더가 있어서 건드리지 않았다 | 이미 설치되어 있어서 설치하지 않음 |
+| 새로 받음 | 전에 이 스크립트가 넣은 것을 최신으로 바꿨다 | 최신으로 다시 받음 |
+| 실패 | 내려받지 못했거나 원본에서 찾지 못했다 | 실패와 그 이유 |
 
-### 2. grill-me (mattpocock/skills)
+스크립트가 넣는 것:
 
-`grill-me` 는 `grilling` 을 부르므로 두 폴더를 다 넣는다.
+| 원본 | 스킬 폴더에 생기는 이름 |
+|---|---|
+| 이 repo 의 `skills` | llm-wiki, mail-check, biz-status, shop-search, morning-brief, budget-dashboard, retro |
+| mattpocock/skills | grill-me, grilling (`grill-me` 가 `grilling` 을 부른다) |
+| Leonxlnx/taste-skill | design-taste-frontend (스킬 이름이 그렇다) |
+| epoko77-ai/im-not-ai | humanize-korean 과 함께 오는 humanize 스킬들, 에이전트 폴더의 humanize 에이전트 파일들 |
 
-Windows (PowerShell):
+스크립트는 자기가 넣은 것을 스킬 폴더의 `.office-skills-installed` 파일에 적어 둔다. 지울 때 이 목록에 있는 것만 지운다.
 
-```powershell
-git clone --depth 1 https://github.com/mattpocock/skills "$tmp\mp"
-Copy-Item -Recurse -Force "$tmp\mp\skills\productivity\grill-me" $skills
-Copy-Item -Recurse -Force "$tmp\mp\skills\productivity\grilling" $skills
-```
+사용자가 "최신으로 다시 받아 줘", "업데이트해 줘" 라고 했으면 같은 명령 끝에 Windows 는 `-Update`, macOS 와 Linux 는 `--update` 를 붙여 돌린다. 전에 이 스크립트가 넣은 것만 새로 받고, 사용자가 따로 넣은 같은 이름의 스킬은 그대로 둔다.
 
-macOS, Linux:
+git 이 없으면 https://github.com/devstefancho/office-skills/archive/refs/heads/main.zip 을 받아 풀고 그 안의 설치 스크립트를 돌린다. 이때는 이 repo 의 스킬 7개만 들어가고 나머지는 "실패" 로 나온다.
 
-```bash
-git clone --depth 1 https://github.com/mattpocock/skills "$tmp/mp"
-cp -R "$tmp/mp/skills/productivity/grill-me" "$tmp/mp/skills/productivity/grilling" ~/.claude/skills/
-```
+### 2. 직접 설치하는 프로그램 (ego lite, Claude 크롬 확장)
 
-### 3. taste-skill (Leonxlnx/taste-skill)
+스킬이 아니라 프로그램이라 사용자가 직접 설치한다. Claude 는 이미 있는지 확인하고, 없으면 설치 페이지를 브라우저로 열어 준 뒤 기다리지 않고 3번으로 넘어간다. 페이지는 Windows 에서 `Start-Process <주소>`, macOS 에서 `open <주소>` 로 연다.
 
-원본의 `skills/taste-skill` 폴더를 `design-taste-frontend` 라는 이름으로 넣는다(스킬 이름이 그렇다).
+| 프로그램 | 이미 있는지 보는 법 | 설치 페이지 |
+|---|---|---|
+| ego lite | 스킬 폴더에 `ego-browser` 가 있다 | https://lite.ego.app/ |
+| Claude 크롬 확장 | Claude 가 확인할 수 없다. 표에 "직접 확인" 으로 적는다 | https://claude.com/claude-in-chrome |
 
-Windows (PowerShell):
+사용자가 할 일 (표 아래에 그대로 안내한다):
 
-```powershell
-git clone --depth 1 https://github.com/Leonxlnx/taste-skill "$tmp\taste"
-Copy-Item -Recurse -Force "$tmp\taste\skills\taste-skill" "$skills\design-taste-frontend"
-```
+- ego lite: 설치 파일을 받아 실행하고, 앱을 열어 첫 화면의 안내를 끝낸다. 이때 `ego-browser` 스킬이 스킬 폴더에 들어간다. Windows 에서 SmartScreen 이 막으면 "추가 정보", "실행" 을 누른다.
+- Claude 크롬 확장: 크롬에서 설치 페이지를 열어 확장을 설치하고, 크롬 오른쪽 위 퍼즐 모양 단추에서 Claude 를 고정한 뒤 눌러서 로그인한다. 아무 페이지나 열고 Claude 단추를 눌러 옆 패널이 열리면 된 것이다. 회사 PC 는 확장 설치가 막혀 있을 수 있다.
 
-macOS, Linux:
+### 3. 확인
 
-```bash
-git clone --depth 1 https://github.com/Leonxlnx/taste-skill "$tmp/taste"
-cp -R "$tmp/taste/skills/taste-skill" ~/.claude/skills/design-taste-frontend
-```
+스킬 폴더를 읽어 아래 표를 채워 사용자에게 보여 준다. 상태는 1번 스크립트가 낸 말을 따른다.
 
-### 4. im-not-ai (epoko77-ai/im-not-ai)
+| 이름 | 상태 |
+|---|---|
+| llm-wiki, mail-check, biz-status, shop-search, morning-brief, budget-dashboard, retro | |
+| grill-me, grilling | |
+| design-taste-frontend (taste-skill) | |
+| humanize-korean (im-not-ai) | |
+| ego lite (`ego-browser`) | 있음, 또는 직접 설치 필요와 설치 페이지 |
+| Claude 크롬 확장 | 직접 확인과 설치 페이지 |
 
-Claude Code 의 플러그인 명령을 쓸 수 있으면 사용자에게 아래 두 줄을 입력창에 치게 한다.
+마지막으로 알린다: 새로 넣은 스킬은 새 대화를 열어야 보인다.
 
-```
-/plugin marketplace add epoko77-ai/im-not-ai
-/plugin install humanize-korean@im-not-ai
-```
+### 선택: Aside
 
-플러그인 명령을 못 쓰면 직접 넣는다. 스킬은 스킬 폴더로, 에이전트 파일은 에이전트 폴더로.
-
-Windows (PowerShell):
-
-```powershell
-git clone --depth 1 https://github.com/epoko77-ai/im-not-ai "$tmp\imnotai"
-Copy-Item -Recurse -Force "$tmp\imnotai\skills\*" $skills
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.claude\agents" | Out-Null
-Copy-Item -Force "$tmp\imnotai\agents\*.md" "$env:USERPROFILE\.claude\agents"
-```
-
-macOS, Linux:
-
-```bash
-git clone --depth 1 https://github.com/epoko77-ai/im-not-ai "$tmp/imnotai"
-cp -R "$tmp/imnotai/skills/." ~/.claude/skills/
-mkdir -p ~/.claude/agents && cp "$tmp/imnotai"/agents/*.md ~/.claude/agents/
-```
-
-### 5. ego lite (앱을 깔면 스킬이 같이 깔린다)
-
-1. 사용자가 https://lite.ego.app/ 에서 설치 파일을 받아 실행한다. Windows 에서 SmartScreen 이 막으면 "추가 정보", "실행" 을 누른다.
-2. 사용자가 앱을 열고 첫 화면의 안내(onboarding)를 끝낸다. 이때 `ego-browser` 명령이 등록되고 `ego-browser` 스킬이 스킬 폴더에 들어간다.
-3. **새 터미널**에서 확인한다(이미 열려 있던 터미널은 명령을 못 찾는다).
-
-```
-ego-browser skill
-```
-
-사용 안내가 출력되면 된 것이다. 스킬 폴더에 `ego-browser` 가 없으면 스킬만 따로 넣는다.
-
-```
-npx skills add citrolabs/ego-lite
-```
-
-### 6. Aside
+실습에는 쓰지 않는다. 내가 쓰는 브라우저의 탭과 기록을 AI 가 다루게 하고 싶을 때만 넣는다.
 
 1. 사용자가 https://aside.com/ 에서 Aside 를 설치하고 로그인한다.
 2. `aside` 명령이 없으면 사용자 허락을 받고 CLI 를 설치한다.
@@ -197,42 +169,42 @@ macOS, Linux:
 curl -fsSL https://releases.aside.com/install.sh | bash
 ```
 
-3. 새 터미널에서 스킬을 넣고 확인한다.
+3. 새 터미널에서 스킬을 넣고 확인한다. `aside guide` 가 안내를 출력하면 된 것이다.
 
 ```
 aside skills install --target claude-code
 aside guide
 ```
 
-`aside guide` 가 안내를 출력하면 된 것이다.
+## 지우기 절차
 
-### 7. Claude 크롬 확장 (Claude in Chrome)
+Claude 가 읽고 따라 하는 절차다. 묻지 않고 1번을 돌린 뒤, 지운 것과 남은 것을 표로 알린다.
 
-스킬이 아니라 크롬에 넣는 확장 프로그램이다. 보고 있는 페이지에 대해 옆 패널에서 바로 물을 때 쓴다.
+### 1. 스킬 (스크립트 하나)
 
-1. 사용자가 크롬에서 https://claude.com/claude-in-chrome 을 열어 확장을 설치한다.
-2. 크롬 오른쪽 위 퍼즐 모양 단추에서 Claude 를 고정하고, 눌러서 Claude 계정으로 로그인한다.
-3. 아무 페이지나 열고 Claude 단추를 눌러 옆 패널이 열리면 된 것이다.
+Windows (PowerShell):
 
-회사 PC 는 확장 설치가 막혀 있을 수 있다. 막혀 있으면 그렇다고 「확인」 표에 적는다.
+```powershell
+$tmp = "$env:TEMP\office-skills-install"
+Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
+git clone --depth 1 https://github.com/devstefancho/office-skills $tmp
+powershell -ExecutionPolicy Bypass -File "$tmp\uninstall.ps1"
+```
 
-### 8. 확인
+macOS, Linux:
 
-스킬 폴더를 읽어 아래 표를 채워 사용자에게 보여 준다. 없는 것은 왜 없는지 한 줄로 적는다.
+```bash
+tmp=$(mktemp -d)
+git clone --depth 1 https://github.com/devstefancho/office-skills "$tmp/office-skills"
+bash "$tmp/office-skills/uninstall.sh"
+```
 
-| 스킬 폴더 이름 | 있음 |
-|---|---|
-| llm-wiki, mail-check, biz-status, shop-search, morning-brief, budget-dashboard, retro | |
-| grill-me, grilling | |
-| design-taste-frontend | |
-| humanize-korean | |
-| ego-browser | |
-| aside-browser | |
+설치 스크립트가 넣은 것만 지운다(스킬 폴더의 `.office-skills-installed` 목록). 설치할 때 "이미 있음" 으로 건너뛴 스킬은 사용자가 전부터 쓰던 것이라 남긴다. 목록 파일이 없으면 "지울 것이 없다" 고 나온다. 그때는 아무것도 지우지 않고 그렇게 알린다.
 
-스킬 폴더 밖의 것도 사용자에게 물어 적는다: Claude 크롬 확장을 설치하고 로그인했는지.
+### 2. 프로그램
 
-마지막으로 알린다: 새로 넣은 스킬은 새 대화를 열어야 보인다.
+Claude 가 지우지 않는다. 사용자가 지우는 법을 표 아래에 안내한다.
 
-## 지우기
-
-스킬 폴더에서 해당 이름의 폴더를 지우면 된다. ego lite 와 Aside 는 각 앱을 제거한다.
+- ego lite: 앱을 제거한다(Windows 는 설정의 앱, macOS 는 응용 프로그램 폴더). 앱이 넣은 스킬 폴더 `ego-browser` 가 남아 있으면 사용자에게 물어본 뒤 지운다.
+- Claude 크롬 확장: 크롬 주소창에 `chrome://extensions` 를 열어 Claude 를 제거한다.
+- Aside: 앱을 제거한다. `aside-browser` 스킬 폴더가 남아 있으면 사용자에게 물어본 뒤 지운다.
